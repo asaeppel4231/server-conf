@@ -1,0 +1,97 @@
+# 1. Hauptdomain (Statische Seite + Matrix Delegation)
+asaeppel.dev, www.asaeppel.dev {
+	header {
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	handle /.well-known/matrix/* {
+		root * /var/www/asaeppel.dev
+		header Access-Control-Allow-Origin "*"
+		header Access-Control-Allow-Methods "GET, POST, OPTIONS"
+		header Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept, Authorization"
+		header Content-Type "application/json"
+		@options method OPTIONS
+		respond @options 204
+		file_server
+	}
+
+	handle {
+		root * /var/www/html
+		@root path /
+		rewrite @root /index.html
+		try_files {path} {path}/ {path}.html
+		file_server
+	}
+}
+
+code.asaeppel.dev {
+	request_body {
+		max_size 512MB
+	}
+	
+	reverse_proxy 127.0.0.1:3002 {
+		header_up X-Real-IP {remote_host}
+		header_up X-Http-Version {http.request.proto}
+	}
+}
+
+matrix.asaeppel.dev {
+	request_body {
+		max_size 50MB
+	}
+
+	handle_path /livekit/jwt/* {
+		reverse_proxy 127.0.0.1:8080 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+	
+	handle_path /livekit/sfu/* {
+		reverse_proxy 127.0.0.1:7880 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+
+	handle /.well-known/matrix/client {
+		header Access-Control-Allow-Origin "*"
+		header Content-Type "application/json"
+		respond `{"m.homeserver":{"base_url":"https://matrix.asaeppel.dev"},"org.matrix.msc4143.rtc_foci":[{"type":"livekit","livekit_service_url":"https://matrix.asaeppel.dev/livekit/jwt"}]}`
+	}
+
+	handle /_matrix/* {
+		@options method OPTIONS
+		handle @options {
+			header Access-Control-Allow-Origin "*"
+			header Access-Control-Allow-Methods "GET, POST, OPTIONS, PUT, DELETE"
+			header Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept, Authorization, Key"
+			respond 204
+		}
+		reverse_proxy 127.0.0.1:8008 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+	
+	handle /_synapse/* {
+		reverse_proxy 127.0.0.1:8008 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+}
+
+public.asaeppel.dev {
+	root * /home/sftpgo/public_ftp
+	file_server browse
+}
+
+sftpgo-web-client.asaeppel.dev {
+	request_body {
+		max_size 10GB
+	}
+	
+	reverse_proxy 127.0.0.1:3001 {
+		header_up X-Real-IP {remote_host}
+	}
+}
