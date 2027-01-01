@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 asaeppel4231 and forgejo_admin
 # SPDX-License-Identifier: MIT
 
 import http.server
@@ -8,7 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = Path("/tmp/asaeppel-preview")
 PORT = 8080
 
