@@ -210,7 +210,7 @@ async function __wbg_init_once(module_or_path) {
     }
 
     if (module_or_path === undefined) {
-        module_or_path = new URL('background_circles_bg.wasm', import.meta.url);
+        module_or_path = new URL('/wasm/background_circles_bg.wasm', import.meta.url);
     }
     const imports = __wbg_get_imports();
 
