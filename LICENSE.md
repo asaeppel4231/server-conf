@@ -11,7 +11,10 @@
 - .forgejo/workflows/deploy.yaml: MIT
 - The entire caddy-conf directory: MIT
 - The entire web_assets/legal directory: unlicensed
-- web_assets/site/datenschutz/index.html & web_assets/site/impressum/index.html: CC0
+- web_assets/site/datenschutz/index.html: CC0
+- web_assets/site/impressum/index.html: CC0
+- web_assets/site/styles/legal.css: CC0
+- web_assets/site/js/legal_theme.js: CC0
 
 ## MIT License
 
