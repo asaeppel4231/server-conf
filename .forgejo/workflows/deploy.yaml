@@ -57,6 +57,6 @@ jobs:
           envsubst '${DB_PASSWD} ${LFS_JWT_SECRET} ${INTERNAL_TOKEN} ${JWT_SECRET}' \
             < forgejo-conf/app.ini.template \
             > /var/lib/forgejo/app.ini.tmp
-          sudo -n install -o git -g git -m 600 /var/lib/forgejo/app.ini.tmp /var/lib/forgejo/custom/conf/app.ini
-          rm -f /var/lib/forgejo/app.ini.tmp
-          sudo -n systemctl restart forgejo
+          chmod 600 /var/lib/forgejo/app.ini.tmp
+          mv /var/lib/forgejo/app.ini.tmp /var/lib/forgejo/custom/conf/app.ini
+          nohup bash -c 'sleep 2 && sudo -n systemctl restart forgejo' >/dev/null 2>&1 &
