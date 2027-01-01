@@ -46,3 +46,17 @@ jobs:
         run: |
           sudo systemctl reload caddy
 
+      - name: Deploy Forgejo configuration
+        env:
+          DB_PASSWD: ${{ secrets.DB_PASSWD }}
+          LFS_JWT_SECRET: ${{ secrets.LFS_JWT_SECRET }}
+          INTERNAL_TOKEN: ${{ secrets.INTERNAL_TOKEN }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: |
+          test -n "$DB_PASSWD" && test -n "$LFS_JWT_SECRET" && test -n "$INTERNAL_TOKEN" && test -n "$JWT_SECRET"
+          envsubst '${DB_PASSWD} ${LFS_JWT_SECRET} ${INTERNAL_TOKEN} ${JWT_SECRET}' \
+            < forgejo-conf/app.ini.tpl \
+            > /var/lib/forgejo/app.ini.tmp
+          sudo install -o git -g git -m 600 /var/lib/forgejo/app.ini.tmp /var/lib/forgejo/custom/conf/app.ini
+          rm -f /var/lib/forgejo/app.ini.tmp
+          sudo systemctl restart forgejo
