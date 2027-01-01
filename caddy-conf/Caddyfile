@@ -1,4 +1,3 @@
-# 1. Hauptdomain (Statische Seite + Matrix Delegation)
 asaeppel.dev, www.asaeppel.dev {
 	header {
 		X-Frame-Options "DENY"
@@ -20,6 +19,8 @@ asaeppel.dev, www.asaeppel.dev {
 
 	handle {
 		root * /var/www/html
+		redir /datenschutzerklärung /datenschutz 301
+		redir /datenschutzerklaerung /datenschutz 301
 		@root path /
 		rewrite @root /index.html
 		try_files {path} {path}/ {path}.html
@@ -31,7 +32,7 @@ code.asaeppel.dev {
 	request_body {
 		max_size 512MB
 	}
-	
+
 	reverse_proxy 127.0.0.1:3002 {
 		header_up X-Real-IP {remote_host}
 		header_up X-Http-Version {http.request.proto}
@@ -48,7 +49,7 @@ matrix.asaeppel.dev {
 			header_up X-Real-IP {remote_host}
 		}
 	}
-	
+
 	handle_path /livekit/sfu/* {
 		reverse_proxy 127.0.0.1:7880 {
 			header_up X-Real-IP {remote_host}
@@ -73,7 +74,7 @@ matrix.asaeppel.dev {
 			header_up X-Real-IP {remote_host}
 		}
 	}
-	
+
 	handle /_synapse/* {
 		reverse_proxy 127.0.0.1:8008 {
 			header_up X-Real-IP {remote_host}
@@ -90,7 +91,7 @@ sftpgo-web-client.asaeppel.dev {
 	request_body {
 		max_size 10GB
 	}
-	
+
 	reverse_proxy 127.0.0.1:3001 {
 		header_up X-Real-IP {remote_host}
 	}

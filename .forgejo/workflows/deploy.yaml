@@ -23,11 +23,22 @@ jobs:
         run: |
           sudo caddy validate --config "$PWD/caddy-conf/Caddyfile"
 
-      - name: Minimize website data
+      - name: Build & minimize website data
         run: |
-          mkdir -p out
-          minify -r -o out legal
-          
+          rm -rf out && mkdir -p out
+          cp -r web_assets/site/main/* out/
+          cp -r web_assets/site/impressum web_assets/site/datenschutz web_assets/site/styles web_assets/site/js out/
+
+          for page in impressum datenschutz; do
+            cmark --unsafe "web_assets/legal/${page}.md" | awk '
+              NR==FNR { content = content $0 "\n"; next }
+              /<!-- CONTENT -->/ { printf "%s", content; next }
+              { print }
+            ' - "out/${page}/index.html" > "/tmp/${page}.out" && mv "/tmp/${page}.out" "out/${page}/index.html"
+          done
+
+          minify -r -o out/ out/
+                    
       - name: Copy minimized data & Caddyfile
         run: |
           sudo cp -r out/* /var/www/html/
