@@ -1,3 +1,6 @@
+/* Copyright (c) 2027 asaeppel4231 and forgejo_admin */
+/* SPDX-License-Identifier: MIT */
+
 import initWasm, { CircleSim } from "/js/background_circles.js";
 
 const canvas = document.getElementById("background_circles");

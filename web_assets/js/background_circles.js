@@ -1,3 +1,7 @@
+/* Copyright: the wasm-bindgen authors, as this file is just generated glue code */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+
+
 /* @ts-self-types="./background_circles.d.ts" */
 
 export class CircleSim {
