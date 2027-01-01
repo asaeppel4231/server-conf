@@ -18,7 +18,7 @@ jobs:
 
       - name: Check Caddyfile
         run: |
-          sudo caddy validate --config "$PWD/caddy-conf/Caddyfile"
+          sudo -n caddy validate --config "$PWD/caddy-conf/Caddyfile"
 
       - name: Build & minimize website data
         run: |
@@ -39,12 +39,12 @@ jobs:
                     
       - name: Copy minimized data & Caddyfile
         run: |
-          sudo cp -r out/* /var/www/html/
-          sudo cp caddy-conf/Caddyfile /etc/caddy/Caddyfile
+          sudo -n cp -r out/* /var/www/html/
+          sudo -n cp caddy-conf/Caddyfile /etc/caddy/Caddyfile
 
       - name: Reload Caddy
         run: |
-          sudo systemctl reload caddy
+          sudo -n systemctl reload caddy
 
       - name: Deploy Forgejo configuration
         env:
@@ -57,6 +57,6 @@ jobs:
           envsubst '${DB_PASSWD} ${LFS_JWT_SECRET} ${INTERNAL_TOKEN} ${JWT_SECRET}' \
             < forgejo-conf/app.ini.template \
             > /var/lib/forgejo/app.ini.tmp
-          sudo install -o git -g git -m 600 /var/lib/forgejo/app.ini.tmp /var/lib/forgejo/custom/conf/app.ini
+          sudo -n install -o git -g git -m 600 /var/lib/forgejo/app.ini.tmp /var/lib/forgejo/custom/conf/app.ini
           rm -f /var/lib/forgejo/app.ini.tmp
-          sudo systemctl restart forgejo
+          sudo -n systemctl restart forgejo
