@@ -16,7 +16,7 @@ asaeppel.dev, www.asaeppel.dev {
 		header Content-Type "application/json"
 		@options method OPTIONS
 		respond @options 204
-		respond `{"m.homeserver":{"base_url":"https://asaeppel.dev"},"org.matrix.msc4143.rtc_foci":[{"type":"livekit","livekit_service_url":"https://asaeppel.dev"}]}`
+		respond `{"m.homeserver":{"base_url":"https://matrix.asaeppel.dev"},"org.matrix.msc4143.rtc_foci":[{"type":"livekit","livekit_service_url":"https://matrix.asaeppel.dev"}]}`
 	}
 
 	handle /.well-known/matrix/* {
