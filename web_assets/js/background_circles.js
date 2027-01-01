@@ -1,6 +1,5 @@
-/* Copyright: the wasm-bindgen authors, as this file is just generated glue code */
-/* SPDX-License-Identifier: MIT OR Apache-2.0 */
-
+/* Copyright: the wasm-bindgen authors, as this file is just glue code */
+/* SPDX-License-Identifier: MIT or Apache-2.0*/
 
 /* @ts-self-types="./background_circles.d.ts" */
 
@@ -56,7 +55,7 @@ if (Symbol.dispose) CircleSim.prototype[Symbol.dispose] = CircleSim.prototype.fr
 function __wbg_get_imports() {
     const import0 = {
         __proto__: null,
-        __wbg___wbindgen_throw_4c88d8bf264fd984: function(arg0, arg1) {
+        __wbg___wbindgen_throw_5fdf39e2e70b75b3: function(arg0, arg1) {
             throw new Error(getStringFromWasm0(arg0, arg1));
         },
         __wbindgen_init_externref_table: function() {
@@ -80,6 +79,22 @@ const CircleSimFinalization = (typeof FinalizationRegistry === 'undefined')
 
 function getStringFromWasm0(ptr, len) {
     ptr = ptr >>> 0;
+    if (len <= 12) {
+        const mem = getUint8ArrayMemory0();
+        const end = ptr + len;
+        let str = '';
+        let i = ptr;
+        for (; i + 4 <= end; i += 4) {
+            const a = mem[i], b = mem[i + 1], c = mem[i + 2], d = mem[i + 3];
+            if ((a | b | c | d) > 0x7F) break;
+            str += String.fromCharCode(a, b, c, d);
+        }
+        for (; i < end; i++) {
+            if (mem[i] > 0x7F) break;
+            str += String.fromCharCode(mem[i]);
+        }
+        if (i === end) return str;
+    }
     return decodeText(getUint8ArrayMemory0().subarray(ptr, ptr + len));
 }
 
@@ -195,7 +210,7 @@ async function __wbg_init_once(module_or_path) {
     }
 
     if (module_or_path === undefined) {
-        module_or_path = new URL('/wasm/background_circles.wasm', import.meta.url);
+        module_or_path = new URL('background_circles_bg.wasm', import.meta.url);
     }
     const imports = __wbg_get_imports();
 
