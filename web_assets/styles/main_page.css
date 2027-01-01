@@ -1,0 +1,120 @@
+.welcome_headline,
+.subdomains_headline {
+  font-size: 2.5rem;
+  font-weight: 800;
+
+  /* Base color (#0099ff) with a smooth moving accent (#f7768e) */
+  background: linear-gradient(
+    90deg,
+    #0099ff 0%,
+    #0099ff 38%,
+    #bb9af7 45%,
+    #f7768e 50%,
+    #bb9af7 55%,
+    #0099ff 62%,
+    #0099ff 100%
+  );
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.welcome_headline {
+  animation: PingPongWithPause 6s ease-in-out infinite;
+}
+
+.subdomains_headline {
+  animation: PingPongSlow 6s ease-in-out infinite;
+}
+
+@keyframes PingPongWithPause {
+  0%   { background-position: 100% 0%; }
+  49%  { background-position: 0% 0%; }
+  50%  { background-position: 0% 0%; }
+  99%  { background-position: 100% 0%; }
+  100% { background-position: 100% 0%; }
+}
+
+@keyframes PingPongSlow {
+  0%   { background-position: 100% 0%; }
+  33%  { background-position: 0% 0%; }
+  50%  { background-position: 0% 0%; }
+  78%  { background-position: 100% 0%; }
+  100% { background-position: 100% 0%; }
+}
+
+.default {
+  text-align: center;
+}
+
+.german_law {
+  backdrop-filter: blur(6px);
+  text-align: center;
+  color: red;
+  background-color: lawngreen;
+  max-width: 50%;
+  margin: 0 auto;
+}
+
+.german_law_list {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.german_law_entry {
+  color: darkcyan;
+  text-decoration: underline;
+}
+
+.subdomain_table {
+  margin: 2% auto;
+  border-collapse: collapse;
+  background-color: palegreen;
+  color: blue;
+  width: 40%;
+  backdrop-filter: blur(6px);
+}
+
+.subdomain_table_entry {
+  border: 1px solid black;
+}
+
+.short_paragraph {
+  color: darkorange;
+}
+
+.background {
+  background-color: black;
+}
+
+.top-icons {
+  position: fixed;
+  top: 1rem;
+  right: 1.25rem;
+  display: flex;
+  gap: 0.9rem;
+  z-index: 100;
+  background: rgba(10, 10, 15, 0.75);
+  backdrop-filter: blur(8px);
+}
+
+.top-icons a {
+  display: inline-flex;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.top-icons a:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
+
+#background_circles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+

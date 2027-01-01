@@ -24,7 +24,8 @@ jobs:
         run: |
           rm -rf out && mkdir -p out
           cp -r web_assets/site/main/* out/
-          cp -r web_assets/site/impressum web_assets/site/datenschutz web_assets/site/styles web_assets/site/js out/
+          cp -r web_assets/site/impressum web_assets/site/datenschutz out/
+          cp -r web_assets/styles web_assets/js web_assets/wasm out/
 
           for page in impressum datenschutz; do
             cmark --unsafe "web_assets/legal/${page}.md" | awk '

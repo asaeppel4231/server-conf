@@ -2,9 +2,14 @@
 
 ## Table of Contents
 
+- [Logo disclaimer](#logo-disclaimer)
 - [File license listing](#file-license-listing)
 - [MIT License](#mit-license)
 - [CC0 License](#cc0-license)
+
+## Logo disclaimer
+
+- Embedded third-party logos in `web_assets/site/main/index.html`: Forgejo logo (CC BY-SA 4.0, Forgejo / Codeberg e.V.) and GitHub Invertocat logo (trademark of GitHub, Inc.).
 
 ## File license listing
 
