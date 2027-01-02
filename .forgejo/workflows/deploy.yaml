@@ -46,6 +46,20 @@ jobs:
         run: |
           sudo -n systemctl reload caddy
 
+      - name: Deploy Anubis configuration
+        env:
+          ANUBIS_FORGEJO_PRIVATE_KEY: ${{ secrets.ANUBIS_FORGEJO_PRIVATE_KEY }}
+        run: |
+          test -n "$ANUBIS_FORGEJO_PRIVATE_KEY"
+          sudo -n mkdir -p /etc/anubis
+          sudo -n cp anubis-conf/default.env /etc/anubis/default.env
+          envsubst '${ANUBIS_FORGEJO_PRIVATE_KEY}' \
+            < anubis-conf/forgejo.env.template \
+            > /var/lib/forgejo/forgejo.env.tmp
+          sudo -n cp /var/lib/forgejo/forgejo.env.tmp /etc/anubis/forgejo.env
+          rm -f /var/lib/forgejo/forgejo.env.tmp
+          sudo -n systemctl restart anubis@forgejo.service
+
       - name: Deploy Forgejo configuration
         env:
           DB_PASSWD: ${{ secrets.DB_PASSWD }}
