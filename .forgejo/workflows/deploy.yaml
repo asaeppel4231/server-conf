@@ -57,6 +57,7 @@ jobs:
             < anubis-conf/forgejo.env.template \
             > /var/lib/forgejo/forgejo.env.tmp
           sudo -n cp /var/lib/forgejo/forgejo.env.tmp /etc/anubis/forgejo.env
+          sudo -n chmod 600 /etc/anubis/forgejo.env
           rm -f /var/lib/forgejo/forgejo.env.tmp
           sudo -n systemctl restart anubis@forgejo.service
 
